@@ -1,0 +1,50 @@
+# Optech Titan tree species classification (fixed vs learnable fusion)
+# Exact versions of the environment the experiments were run with:
+#   Python 3.11.16, CUDA 11.8, NVIDIA RTX A4500 (20 GB)
+#
+# Install (in a fresh Python 3.11 environment):
+#   pip install -r requirements.txt
+# then build the two CUDA extensions listed at the bottom (not on PyPI).
+
+# PyTorch with CUDA 11.8 wheels
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.4.1+cu118
+torchvision==0.19.1+cu118
+
+# PyG wheels matching torch 2.4 + CUDA 11.8 (PointTransformerV2: voxel_grid, segment_csr)
+--find-links https://data.pyg.org/whl/torch-2.4.0+cu118.html
+torch-geometric==2.6.1
+torch-scatter==2.1.2+pt24cu118
+torch-cluster==1.6.3+pt24cu118
+# Do not install pyg-lib: the available build does not match torch 2.4.1 and only causes an import warning.
+
+# Models and training
+einops==0.8.2
+timm==0.4.5
+easydict==1.13
+PyYAML==6.0.2
+
+# Data and preprocessing (LAS point clouds)
+numpy==1.26.0
+scipy==1.14.1
+laspy==2.7.0
+pandas==2.2.3
+tqdm==4.66.5
+
+# Metrics, voting and training-curve logging
+scikit-learn==1.5.2
+matplotlib==3.9.2
+seaborn==0.13.2
+
+# Tests (optional)
+pytest
+
+# --- CUDA extensions, built from source (not on PyPI) ---------------------------------
+# pointops 1.0       (PointTransformer, PointTransformerV2: kNN, grouping, FPS)
+# pointnet2_ops 3.0.0 (PointNet++, farthest-point sampling in preprocessing)
+# The experiments used copies of both packages from the authors' LIDARLearn benchmark code. Public sources
+# of the same packages (not checked to be byte-identical to those copies):
+#   pointnet2_ops: pointnet2_ops_lib of https://github.com/erikwijmans/Pointnet2_PyTorch
+#   pointops:      libs/pointops of https://github.com/Pointcept/PointTransformerV2
+# Install each with:  pip install --no-build-isolation <path to the package folder>
+# (requires the CUDA 11.8 toolkit / nvcc matching torch 2.4.1+cu118)

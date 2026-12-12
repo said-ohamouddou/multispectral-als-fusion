@@ -1,0 +1,30 @@
+# Per-scanner pools for learnable fusion, built like the paper-aligned fixed data
+# (preprocessing/preprocess_paper_fixed.py, "sensors" stage): same v3 cache,
+# same seed-dependent split, same training-only percentile scaling, and 8192
+# points in total (2731 + 2731 + 2730). {seed} is replaced by --seed; main.py
+# builds the seed's split and data automatically when they are missing.
+PREPROCESSING: paper_sensors
+NAME: HeliALSPaperSensorDataset
+DATA_PATH: ./data/HeliALS_paper_sensors8192_seed{seed}
+POINTS_PER_SENSOR: [2731, 2731, 2730]
+N_SENSORS: 3
+TOTAL_POINTS: 8192
+SENSORS:
+- 1550nm
+- 905nm
+- 532nm
+NUM_CLASSES: 9
+CLASS_NAMES:
+- Pine
+- Spruce
+- Birch
+- Maple
+- Aspen
+- Rowan
+- Oak
+- Linden
+- Alder
+val_ratio: 0.05
+seed: '{seed}'
+SPLIT_PATH: data/splits/helials_trainval5_seed{seed}.json
+NORMALIZATION_PATH: data/HeliALS_paper_sensors8192_seed{seed}/fusion_stats.json

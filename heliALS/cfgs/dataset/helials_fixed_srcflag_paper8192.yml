@@ -1,0 +1,43 @@
+# Ablation control: the fixed (merged-cloud) input plus the one-hot source channel of each point
+# (columns 16-18, preprocessing/build_source_flags.py), as in the benchmark's flagged merged-cloud entry.
+# Paper-aligned fixed data (preprocessing/preprocess_paper_fixed.py). The split, the
+# normalization statistics and the sampling follow the training seed: {seed} is
+# replaced by --seed. main.py builds the seed's split and data automatically
+# (PREPROCESSING: paper_fixed) when they are missing, and reuses them otherwise.
+PREPROCESSING: paper_fixed
+NAME: HeliALSBenchmarkFixedDataset
+DATA_PATH: ./data/HeliALS_paper8192_seed{seed}
+N_POINTS: 8192
+INPUT_DIM: 16
+FEATURE_NAMES:
+- x
+- y
+- z
+- intensity_1550
+- intensity_905
+- intensity_532
+- amplitude_1550
+- amplitude_905
+- amplitude_532
+- reflectance_1550
+- reflectance_905
+- reflectance_532
+- deviation_1550
+- deviation_905
+- deviation_532
+- return_number
+NUM_CLASSES: 9
+CLASS_NAMES:
+- Pine
+- Spruce
+- Birch
+- Maple
+- Aspen
+- Rowan
+- Oak
+- Linden
+- Alder
+val_ratio: 0.05
+seed: '{seed}'
+SPLIT_PATH: data/splits/helials_trainval5_seed{seed}.json
+SOURCE_FLAG_PATH: data/HeliALS_paper8192_srcflag_seed{seed}

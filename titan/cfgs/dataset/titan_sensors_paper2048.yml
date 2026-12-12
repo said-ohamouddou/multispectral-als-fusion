@@ -1,0 +1,30 @@
+# Optech Titan per-channel pools for learnable fusion, built like the fixed Titan data
+# (preprocessing/preprocess_paper_fixed.py, "sensors" stage): same cache, same
+# seed-dependent split, same training-only percentile scaling, and 2048 points in
+# total (683 + 683 + 682); one attribute (intensity) per channel. {seed} is replaced
+# by --seed; main.py builds the seed's split and data automatically when missing.
+PREPROCESSING: paper_sensors
+NAME: HeliALSPaperSensorDataset
+DATA_PATH: ./data/Titan_paper_sensors2048_seed{seed}
+POINTS_PER_SENSOR: [683, 683, 682]
+N_SENSORS: 3
+TOTAL_POINTS: 2048
+SENSORS:
+- 1550nm
+- 1064nm
+- 532nm
+NUM_CLASSES: 9
+CLASS_NAMES:
+- Pine
+- Spruce
+- Birch
+- Maple
+- Aspen
+- Rowan
+- Oak
+- Linden
+- Alder
+val_ratio: 0.05
+seed: '{seed}'
+SPLIT_PATH: data/splits/titan_trainval5_seed{seed}.json
+NORMALIZATION_PATH: data/Titan_paper_sensors2048_seed{seed}/fusion_stats.json

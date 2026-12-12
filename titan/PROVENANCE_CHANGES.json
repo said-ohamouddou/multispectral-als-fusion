@@ -1,0 +1,275 @@
+{
+  "purpose": "Code changes made after runs were trained. vote_pointtransformer.py and check_run_config.py accept a run only if every difference between its recorded code fingerprints and the current code is listed here (from = hash recorded by the run, null = absent).",
+  "changes": [
+    {
+      "file": "datasets/HeliALSBenchmarkDataset.py",
+      "from": "deff3f7b3666c2f21011c5e58e12a8d33938b69864a16ec720f0ef30500fa777",
+      "to": "7d152dc79166f060cd5192f2057cced51f5f275104fb13581f7bd30d1aa4ed91",
+      "date": "2026-11 (ablation controls)",
+      "reason": "Ablation controls added after the main runs: SOURCE_FLAG_PATH (one-hot source-channel flags) and EQUALIZE_CHANNEL_COUNTS (equal real-return counts per channel). Both are opt-in and off in every other configuration; the label is now attached after the optional equalization. No effect on runs without these options.",
+      "runs_affected": 95
+    },
+    {
+      "file": "datasets/HeliALSPerSensorDataset.py",
+      "from": "05f73c797e01239a23c49a1cc01944f7e82a1a16c7e251e59df33041333a2fd7",
+      "to": "5ab75571e802eddcb43eca61b8fed26ee831ed992759943333d3730c6904f3a0",
+      "date": "2026-11-13",
+      "reason": "Base class now uses the benchmark split directly; the paper loaders already overrode it with the same function, so no run is affected.",
+      "runs_affected": 115
+    },
+    {
+      "file": "datasets/TreeSpeciesDatasetHELIALS.py",
+      "from": "d04f87e33e996675f8b779c58fafd7d4a69e4883b640fdfda2ccb2a626f0dd49",
+      "to": "0c2ef90a6793bce57adcef591ba185084f84a74d7c02a936480a73523ee1147b",
+      "date": "2026-11-13",
+      "reason": "Base class now uses the benchmark split directly; the paper loaders already overrode it with the same function, so no run is affected.",
+      "runs_affected": 115
+    },
+    {
+      "file": "main.py",
+      "from": "0f71ba87cb1abaf6bf2bfc204a7eca0f6df602e7fa098a9d26b7d14351c3d08d",
+      "to": "90399cbdc6b2b7517ccafb908877e2503758c6599895179830eaed6d8dc61251",
+      "date": "2026-11-13",
+      "reason": "Removed the imports and unreachable branches of the deleted runner (--test/--finetune_model were already rejected earlier in main.py).",
+      "runs_affected": 115
+    },
+    {
+      "file": "preprocessing/build_source_flags.py",
+      "from": null,
+      "to": "d7d4b7466ed59a108816d22a66778b79d5fbec73d12b05c2514fe489b941d785",
+      "date": "2026-11 (ablation controls)",
+      "reason": "New standalone script that builds the source-flag inputs of the ablation control; not imported by training or inference.",
+      "runs_affected": 95
+    },
+    {
+      "file": "tools/__init__.py",
+      "from": "5b8ec3716af206baa5fed34db4c9ae657fbb9a424781f8158d6c200a73849964",
+      "to": "775822c5906607b7df2580f61244d7900a8bb1360f2269fe79bee115d98cf2e0",
+      "date": "2026-11-13",
+      "reason": "Removed the exports of the deleted unused runner (tools/runner_finetune.py).",
+      "runs_affected": 115
+    },
+    {
+      "file": "tools/runner_finetune.py",
+      "from": "70776325c8808e62a8f03e4db7e7e21412eb4eedede2ded9d3cbc36754c4331e",
+      "to": null,
+      "date": "2026-11-13",
+      "reason": "Removed the unused legacy runner: main.py rejected the --test/--finetune_model flags that selected it, and every run used runner_finetune_test.py or runner_finetune_multisensor.py.",
+      "runs_affected": 115
+    },
+    {
+      "file": "utils/experiment_provenance.py",
+      "from": "fe8696fdeda15c20cadbe4636b309745c35837d41994366daa5ef1e0577ceb5b",
+      "to": "e9120556b6702c7d857b2bbe7a91456587fa2f4d38466d7b77d16c5152ffcbca",
+      "date": "2026-11-13",
+      "reason": "Added certify_source/documented_changes (this change list); the fingerprint computation itself is unchanged.",
+      "runs_affected": 115
+    },
+    {
+      "file": "utils/helials_split.py",
+      "from": "bff58c09dc1d22614d89067f0cfa484ba61a215908f713d62fc74dce6af2cd84",
+      "to": "e93441e8f8f39c8c75f0970dbf33517df2f367b0f1abcce22f914a2b4b01969c",
+      "date": "2026-11-13",
+      "reason": "Removed the unused legacy split policy (validation drawn from the test pool). No run used it: every run records the benchmark policy with 1,012 / 53 / 5,261 trees. Shared helpers (paths, CSV reading, manifest saving, partition) unchanged.",
+      "runs_affected": 115
+    },
+    {
+      "file": "backbonds/fastkan_fusion.py",
+      "from": "89295b88b0238d1522832b02286304b58a1312d429e1ece04b9e09073c7b3765",
+      "to": "00cba02b3450689e99540113873fa4832dc8336de80ec9463c716d4cd75586cd",
+      "date": "2026-12-10 (padding-feature control)",
+      "reason": "Padding-feature control (2026-12): opt-in pad_features='copy' lets padded rows carry the FastKAN features of the return they repeat; channel summaries are now computed as (h * mask).sum(), which equals the previous h.sum() because h is already masked. The default 'zero' (class attribute, also used by the MLP and attention subclasses) is the previous behaviour: verified bit-identical to the previous code on 320 test trees with the trained seed-2 FastKAN weights. No effect on runs without pad_features.",
+      "runs_affected": 118
+    },
+    {
+      "file": "backbonds/with_fusion.py",
+      "from": "aef1a16304b8cce6ae745513d6771bcf970aacd7410a8be22a127f49f7408530",
+      "to": "26ed74ddb1220cf99bb06f7655d8f27d512840b217b63dbc1524b685a86a8bd1",
+      "date": "2026-12-10 (padding-feature control)",
+      "reason": "Padding-feature control (2026-12): passes the opt-in fusion.pad_features (default 'zero') to FastKAN fusion and rejects it for other fusion types. No effect on runs without pad_features.",
+      "runs_affected": 118
+    },
+    {
+      "file": "main.py",
+      "from": "90399cbdc6b2b7517ccafb908877e2503758c6599895179830eaed6d8dc61251",
+      "to": "f537b373e0d4405b4912f667a8a77475a66611c9fd238962a48bb433b33874e8",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "backbonds/build.py",
+      "from": "551a0579af4f7914058871d035f2ce203899eb60d92127973e2993b74a22b2d1",
+      "to": "e31e8467cdc90830bf9165409f1fcfd628f5099b33c80d00652da092ce005ea5",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "backbonds/fusion.py",
+      "from": "6a28bfc836b0add28c8bd28fa8fccf7f6e08cb0558469e149a50eb81f22d475f",
+      "to": "193cd84a35e8aba00dc69936405ae08366e517793f53967631e2092cb947f0be",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "backbonds/fastkan_fusion.py",
+      "from": "00cba02b3450689e99540113873fa4832dc8336de80ec9463c716d4cd75586cd",
+      "to": "6c84cbba89d74132533d932ca1d8eacd07c7a9759c2f41e76776b6ffc598f5d7",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "backbonds/torch_fast_kan.py",
+      "from": "ca7795d01ffccf400f4ad259fa6e6dc7132507817d609c93767e9304e9ec23d1",
+      "to": "789f61d542de0a32fd0cf93ce6119469364a5e3a99df7e12d875554fe4be53ae",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "backbonds/fast_kan_utils.py",
+      "from": "d5fab6b6d9b496a1389a01de9e22c244e510fe3652f983128fe92f4120e60072",
+      "to": "fc925eae730017a170b38a58f90a47decca8f0172e40241d5efda9d98c5ee4b6",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "backbonds/with_fusion.py",
+      "from": "26ed74ddb1220cf99bb06f7655d8f27d512840b217b63dbc1524b685a86a8bd1",
+      "to": "544f9421722773d798df234632d74eb6eae6602d96b3c08200787bb5b0a36106",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "backbonds/pointtransformerv2/__init__.py",
+      "from": "f54e04a4523917bf860a6461916aa6deab4d4d623e0dc81533a51e2dbed35dd3",
+      "to": "b723923437f24ab65d81e4bf6f37e13c8b026c99a34519780d22bcc199e8bf14",
+      "date": "2026-12-11",
+      "reason": "Declare public exports and retain dataset registration imports; model and dataset implementations are unchanged."
+    },
+    {
+      "file": "backbonds/pointtransformerv2/pointtransformerv2.py",
+      "from": "1dde8386b56dfdde750e339ed25c5816ce770008c0bed64554df36d48af1f57a",
+      "to": "2b01f9f2a50fed8478b9e1567762573439a278b43d575919d4cf4574b77a92f0",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "backbonds/pointnet2/pointnet2.py",
+      "from": "d530407b8fa8db0ef9901dc6147a3b526619a71dad404a94f1b8375371a03a7b",
+      "to": "5f9395189ba1d568724f2e75db8ba87773a256dc603eb77ef547cbe6014c7014",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "backbonds/pointtransformer/pointtransformer.py",
+      "from": "92fb2bf480be43a0fc9641bf7769667dbee10b5e070685f94eb4671be5a94a2e",
+      "to": "40e1e080f5e3c82eb757633e66858a572ce56a8ff379408900d772edf2148c59",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "backbonds/pointnet/pointnet.py",
+      "from": "ee3a9d4e6c504a26cf18094c5350cee4b60475f794dd9755d1486f4a2095082f",
+      "to": "fd30e9b0543c0e192a864a3b8ad54cc4865e36992fb38ec686d95cbfa66cb117",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "datasets/data_transforms.py",
+      "from": "cafae3354dc8249d4a439ce6654260a0da261acc6179022e565cf9a4e70a67f4",
+      "to": "141f95190ff142e941a9250746320f6450ce6703131ad3a2673c51af7409dae6",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "datasets/__init__.py",
+      "from": "d554d6fe77a90ec94e37796153a93d88b4b07da6b204655bedc2b53643582256",
+      "to": "3713937785310e9969cd7f02a0cbe2b64ccafb12c7ab90b72f8ba6d75100b308",
+      "date": "2026-12-11",
+      "reason": "Declare public exports and retain dataset registration imports; model and dataset implementations are unchanged."
+    },
+    {
+      "file": "datasets/HeliALSBenchmarkDataset.py",
+      "from": "7d152dc79166f060cd5192f2057cced51f5f275104fb13581f7bd30d1aa4ed91",
+      "to": "90450692e634180b0ebdd0c0041e7444cf28a461297d3c82aed16ddcd37acd0b",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "tools/runner_finetune_multisensor.py",
+      "from": "00834afcce9994b7132c0f18c4c3eb540b7feff4b96856a7f92e0b05594b3d6b",
+      "to": "17ecbe9dbe01b3bd68a73499f4e3fabfe3918c5a8381101399da5dde030b2594",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "tools/builder.py",
+      "from": "4bca96cbb72753d830d009ae37436bc41a4ec56921fc1eacd0d967f47abf1d53",
+      "to": "4d08ed4ebdc1d5063f646549343008f66c66a465cbb7ddf07590d881638ff57f",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "tools/validation.py",
+      "from": "539d6817bbc2d482215db231c2e4d6c96dc89d4c75a74bdf3926381c3bbe6d68",
+      "to": "207a4572fd05cd98c367056065b31aad10368b0da7cfc2dd099d803724bb9e8b",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "tools/__init__.py",
+      "from": "775822c5906607b7df2580f61244d7900a8bb1360f2269fe79bee115d98cf2e0",
+      "to": "b07b8d26f22588dffb92f5ed9c03ce6dd8ebe310c70a9d908ce90367601aefae",
+      "date": "2026-12-11",
+      "reason": "Declare public exports and retain dataset registration imports; model and dataset implementations are unchanged."
+    },
+    {
+      "file": "tools/runner_finetune_test.py",
+      "from": "24f577900f4689cd0db72d131e8e964c2b64fce4b499feacf19a17fbbed79d83",
+      "to": "59358fbcff22aec65d869a1f35050e5a787ca0a2b90f553f2ed2ff0212c184c2",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "tools/metrics_tracker.py",
+      "from": "ed8c7ff2256272e7469b277144c0787e5a57f79a88b299cf66082ffb929246de",
+      "to": "be426f625e0064a874f89d18c8d6bc11aa1def99dcd8f2c30d81d21218d50c3d",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "utils/dist_utils.py",
+      "from": "5f2d0e493a47481b11dead43f9d6a3763b5eead1aea36839a2f7fb5373f85a20",
+      "to": "57ede307a4989d082577d041397bb2de05faec80a167d07e037fb5271b1dde56",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "utils/helials_benchmark_split.py",
+      "from": "79a93b5da05ac74a94a400c98cc0c88f8a3e5995b1ed3a3a5d5d7bdeb748823a",
+      "to": "7412382873d81f104ab7d6079a760e1db813bf01087fd1b11cc17518f40cf2ab",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "utils/registry.py",
+      "from": "e45b34d30984293c4093ea35376496a4f96c75df82a4a6850a1b295fcf147790",
+      "to": "47c5672e28f9ff1bd77c5d4f143e4a3973393f6ccbfd851dfb6830be642b14c9",
+      "date": "2026-12-11",
+      "reason": "Remove development notes and import the existing misc helper so sequence-of-name dataset registration works. Existing unnamed and string-name registrations used by the paper are unchanged."
+    },
+    {
+      "file": "utils/helials_split.py",
+      "from": "e93441e8f8f39c8c75f0970dbf33517df2f367b0f1abcce22f914a2b4b01969c",
+      "to": "80123b4ccf62689622629bddf893821281a0e4e26b2e2f73d577f2d607d75775",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    },
+    {
+      "file": "preprocessing/build_source_flags.py",
+      "from": "d7d4b7466ed59a108816d22a66778b79d5fbec73d12b05c2514fe489b941d785",
+      "to": "d8a498511b468d3cf8db34d1d2ef2d6b6aaf22e3016424b55a48c19acdcc6d01",
+      "date": "2026-12-11",
+      "reason": "Public-release cleanup of comments, docstrings and unused imports; model operations, parameters, preprocessing algorithms and training settings are unchanged."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "Titan_paper2048_seed16": {
+    "files": 6326,
+    "sha256": "f5a88def7b1b65d241fea42118f01ac9f2b143ac7efde0879c82792c0292967e"
+  },
+  "Titan_paper2048_seed2": {
+    "files": 6326,
+    "sha256": "4d8256628f334ee6953a603894f13816483ea0e75529467fe5fdc7970f7ccfeb"
+  },
+  "Titan_paper2048_seed32": {
+    "files": 6326,
+    "sha256": "ea9c9334e28152d688ca6466563a1f0e4840ebae2c63eb26df420566ff0e71c3"
+  },
+  "Titan_paper2048_seed4": {
+    "files": 6326,
+    "sha256": "8717609d26879fee8c810ae5332dff2813754d9d2c20e3731df404e57d2d43d2"
+  },
+  "Titan_paper2048_seed8": {
+    "files": 6326,
+    "sha256": "1b19d77e5b2a326b6080098f9a2bfca0ff5448da770d617d2ecca00eb6bd3841"
+  },
+  "Titan_paper2048_srcflag_seed16": {
+    "files": 6326,
+    "sha256": "cbb20aaee8154cfec91a2c568c89d9d6173fad5e6ce37808c9dc7ac04906d4e9"
+  },
+  "Titan_paper2048_srcflag_seed2": {
+    "files": 6326,
+    "sha256": "71b00c6a8e69d83a3b32f24a526a18d0b9788a651443f5de821c683fca89d49c"
+  },
+  "Titan_paper2048_srcflag_seed32": {
+    "files": 6326,
+    "sha256": "75d2f3bafb5a908f5e4d76eaeed771a73e04eceb2277ba1774ce761d458fc062"
+  },
+  "Titan_paper2048_srcflag_seed4": {
+    "files": 6326,
+    "sha256": "231e8494b3f398eae40fd3f558f05012983a48779a72cb2c1f2beefe0034a83a"
+  },
+  "Titan_paper2048_srcflag_seed8": {
+    "files": 6326,
+    "sha256": "f1abb1a25cbcf39189f385d86aa10c32df313a32b76e87a708c93bba3a7b8fc2"
+  },
+  "Titan_paper_sensors2048_seed16": {
+    "files": 6327,
+    "sha256": "ee3aee5ea6071f0a9c39c4c1128ef5de0173530bcfe760432c3a1fbeb18adb01"
+  },
+  "Titan_paper_sensors2048_seed2": {
+    "files": 6327,
+    "sha256": "ba463244ae97e3ae7177b02ac4c0fedd574eb8314e01a4b00b1105e696f1cb50"
+  },
+  "Titan_paper_sensors2048_seed32": {
+    "files": 6327,
+    "sha256": "52a9a9f91614283dcf3f815d24c99f900c4a149d376ebac57eac3f6a7821d4f9"
+  },
+  "Titan_paper_sensors2048_seed4": {
+    "files": 6327,
+    "sha256": "5d299882463d48648032fa8e847a47bc1e404fe990c615214df72b06e16475bb"
+  },
+  "Titan_paper_sensors2048_seed8": {
+    "files": 6327,
+    "sha256": "5e868127e30f4158f703538cb4992662547497a52198336c1549a072e6664a74"
+  },
+  "cache/Titan_prepared_v1": {
+    "files": 6326,
+    "sha256": "30542e174eab2c84c8e9d8de24df02bd87c37d59f3e1fff4dae4113b02b17ca6"
+  }
+}

@@ -1,0 +1,36 @@
+# Data (download from Zenodo, see README) and everything built from it
+*/preprocessing/full_data_*/
+*/data/*
+!*/data/splits/
+# Training outputs
+*/experiments/
+*/results/
+*/logs/
+# Released checkpoints are GitHub release assets, not repository files
+checkpoints/*
+!checkpoints/SHA256SUMS
+*.pth
+*.zip
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+
+# Local environments, credentials, editors and operating-system files
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.aws/
+*.pem
+*.key
+.DS_Store
+.vscode/
+.idea/
+.ruff_cache/
+*.log
+*.tmp
+*.bak

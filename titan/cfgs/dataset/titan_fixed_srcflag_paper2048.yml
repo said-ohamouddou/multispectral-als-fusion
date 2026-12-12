@@ -1,0 +1,37 @@
+# Ablation control: the fixed (merged-cloud) input plus the one-hot source channel of each point
+# (columns 7-9, preprocessing/build_source_flags.py), as in the benchmark's flagged merged-cloud entry.
+# Optech Titan fixed data (preprocessing/preprocess_paper_fixed.py, "seed" stage), as the
+# paper's Titan models: (3+4)D = xyz, intensity of the 1550/1064/532 nm channels
+# (nearest-neighbour transfer within 1.0 m), return number; 2048 points. The split,
+# the normalization statistics and the sampling follow the training seed: {seed} is
+# replaced by --seed. main.py builds the seed's split and data automatically
+# (PREPROCESSING: paper_fixed) when they are missing, and reuses them otherwise.
+PREPROCESSING: paper_fixed) when they are missing, and reuses them otherwise.
+PREPROCESSING: paper_fixed
+NAME: HeliALSBenchmarkFixedDataset
+DATA_PATH: ./data/Titan_paper2048_seed{seed}
+N_POINTS: 2048
+INPUT_DIM: 7
+FEATURE_NAMES:
+- x
+- y
+- z
+- intensity_1550
+- intensity_1064
+- intensity_532
+- return_number
+NUM_CLASSES: 9
+CLASS_NAMES:
+- Pine
+- Spruce
+- Birch
+- Maple
+- Aspen
+- Rowan
+- Oak
+- Linden
+- Alder
+val_ratio: 0.05
+seed: '{seed}'
+SPLIT_PATH: data/splits/titan_trainval5_seed{seed}.json
+SOURCE_FLAG_PATH: data/Titan_paper2048_srcflag_seed{seed}

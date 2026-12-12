@@ -1,0 +1,5 @@
+{
+  "_note": "5-model majority vote of the released Point Transformer + FastKAN checkpoints, as reported in the paper",
+  "heliALS": {"accuracy": 0.8869, "balanced_accuracy": 0.7207, "f1_macro": 0.7344},
+  "titan": {"accuracy": 0.8299, "balanced_accuracy": 0.6047, "f1_macro": 0.6112}
+}

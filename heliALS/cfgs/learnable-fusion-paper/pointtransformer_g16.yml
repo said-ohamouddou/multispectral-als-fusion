@@ -1,0 +1,64 @@
+# Sensitivity: FastKAN with num_grids = 16 (default 4).
+# Same data (8192 points, seed-dependent 95/5 splits), optimizer, schedule, augmentation and loss as
+# pointtransformer.yml; only the fusion setting below differs.
+# Run with --fusion fastkan (scripts/sensitivity_num_grids.sh).
+optimizer:
+  type: AdamW
+  kwargs:
+    lr: 0.0005
+    weight_decay: 0.05
+scheduler:
+  type: CosLR
+  kwargs:
+    epochs: 200
+    initial_epochs: 10
+dataset:
+  train:
+    _base_: cfgs/dataset/helials_sensors_paper8192.yml
+    others:
+      subset: train
+      bs: 16
+  val:
+    _base_: cfgs/dataset/helials_sensors_paper8192.yml
+    others:
+      subset: val
+      bs: 16
+  test:
+    _base_: cfgs/dataset/helials_sensors_paper8192.yml
+    others:
+      subset: test
+      bs: 16
+model:
+  NAME: BackboneWithFusion
+  num_classes: 9
+  fusion:
+    type: fastkan
+    out_radiometric: 12
+    use_context: true
+    residual_scale: 0.1
+    statistics_path: data/HeliALS_paper_sensors8192_seed{seed}/fusion_stats.json
+    num_grids: 16
+    spline_weight_init_scale: 0.05
+    encoder_hidden: 12
+    context_hidden: 37
+    attention_heads: 3
+    feedforward_hidden: 70
+  freeze_fusion_epochs: 0
+  backbone:
+    NAME: PointTransformer
+    label_smoothing: 0.0
+npoints: 8192
+total_bs: 16
+step_per_update: 1
+max_epoch: 200
+val_freq: 1
+grad_norm_clip: 10
+augmentation: paper
+augmentation_params:
+  xyz_scale: [0.8, 1.25]
+  xyz_translate: 0.1
+  xyz_jitter_sigma: 0.01
+  xyz_jitter_clip: 0.05
+  attr_scale: [0.9, 1.1]
+  attr_jitter_sigma: 0.01
+  attr_jitter_clip: 0.05
